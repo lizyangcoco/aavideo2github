@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.pay.mapper.AvuOrderMapper">
+
+    <resultMap type="AvuOrder" id="AvuOrderResult">
+        <id property="id" column="id"/>
+        <result property="sn" column="sn"/>
+        <result property="memberId" column="member_id"/>
+        <result property="memberName" column="member_name"/>
+        <result property="orderStatus" column="order_status"/>
+        <result property="payStatus" column="pay_status"/>
+        <result property="deliverStatus" column="deliver_status"/>
+        <result property="transactionId" column="transaction_id"/>
+        <result property="paymentMethod" column="payment_method"/>
+        <result property="paymentTime" column="payment_time"/>
+        <result property="totalAmount" column="total_amount"/>
+        <result property="billPrice" column="bill_price"/>
+        <result property="goodsPrice" column="goods_price"/>
+        <result property="freightPrice" column="freight_price"/>
+        <result property="discountId" column="discount_id"/>
+        <result property="discountPrice" column="discount_price"/>
+        <result property="discountCode" column="discount_code"/>
+        <result property="goodsNum" column="goods_num"/>
+        <result property="buyerRemark" column="buyer_remark"/>
+        <result property="cancelReason" column="cancel_reason"/>
+        <result property="completeTime" column="complete_time"/>
+        <result property="payOrderNo" column="pay_order_no"/>
+        <result property="orderType" column="order_type"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="remark" column="remark"/>
+        <result property="credits" column="credits"/>
+        <result property="paymentId" column="payment_id"/>
+        <result property="paymentStatus" column="payment_status"/>
+        <result property="actualAmount" column="actual_amount"/>
+        <result property="currency" column="currency"/>
+    </resultMap>
+
+    <sql id="selectOrderVo">
+        SELECT id, sn, member_id, member_name, order_status, pay_status, deliver_status,
+               transaction_id, payment_method, payment_time, total_amount, bill_price,
+               goods_price, freight_price, discount_id, discount_price, discount_code,
+               goods_num, buyer_remark, cancel_reason, complete_time, pay_order_no,
+               order_type, create_by, create_time, del_flag, update_by, update_time,
+               remark, credits, payment_id, payment_status, actual_amount/100 as actual_amount, currency
+        FROM avu_order
+    </sql>
+
+    <!-- 查询订单列表 -->
+    <select id="selectOrderList" parameterType="AvuOrder" resultMap="AvuOrderResult">
+        <include refid="selectOrderVo"/>
+        <where>
+            del_flag = '0'
+            <if test="sn != null and sn != ''">
+                AND sn LIKE CONCAT('%', #{sn}, '%')
+            </if>
+            <if test="memberId != null and memberId != ''">
+                AND member_id = #{memberId}
+            </if>
+            <if test="memberName != null and memberName != ''">
+                AND member_name LIKE CONCAT('%', #{memberName}, '%')
+            </if>
+            <if test="orderStatus != null and orderStatus != ''">
+                AND order_status = #{orderStatus}
+            </if>
+            <if test="payStatus != null and payStatus != ''">
+                AND pay_status = #{payStatus}
+            </if>
+            <if test="paymentMethod != null and paymentMethod != ''">
+                AND payment_method = #{paymentMethod}
+            </if>
+            <if test="paymentId != null and paymentId != ''">
+                AND payment_id = #{paymentId}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID查询订单 -->
+    <select id="selectOrderById" parameterType="Long" resultMap="AvuOrderResult">
+        <include refid="selectOrderVo"/>
+        WHERE id = #{id} AND del_flag = '0'
+    </select>
+
+    <!-- 根据订单编号查询订单 -->
+    <select id="selectOrderBySn" parameterType="String" resultMap="AvuOrderResult">
+        <include refid="selectOrderVo"/>
+        WHERE sn = #{sn} AND del_flag = '0'
+    </select>
+
+    <!-- 根据支付ID查询订单 -->
+    <select id="selectOrderByPaymentId" parameterType="String" resultMap="AvuOrderResult">
+        <include refid="selectOrderVo"/>
+        WHERE payment_id = #{paymentId} AND del_flag = '0'
+    </select>
+
+    <!-- 统计当天订单数量 -->
+    <select id="countTodayOrders" parameterType="String" resultType="int">
+        SELECT COUNT(*) FROM avu_order
+        WHERE sn LIKE CONCAT('ORD', #{dateStr}, '%')
+    </select>
+
+    <!-- 新增订单 -->
+    <insert id="insertOrder" parameterType="AvuOrder" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO avu_order (
+            sn, member_id, member_name, order_status, pay_status, deliver_status,
+            transaction_id, payment_method, payment_time, total_amount, bill_price,
+            goods_price, freight_price, discount_id, discount_price, discount_code,
+            goods_num, buyer_remark, order_type, create_by, create_time, del_flag,
+            remark, credits, payment_id, payment_status, actual_amount, currency
+        ) VALUES (
+            #{sn}, #{memberId}, #{memberName}, #{orderStatus}, #{payStatus}, #{deliverStatus},
+            #{transactionId}, #{paymentMethod}, #{paymentTime}, #{totalAmount}, #{billPrice},
+            #{goodsPrice}, #{freightPrice}, #{discountId}, #{discountPrice}, #{discountCode},
+            #{goodsNum}, #{buyerRemark}, #{orderType}, #{createBy}, #{createTime}, #{delFlag},
+            #{remark}, #{credits}, #{paymentId}, #{paymentStatus}, #{actualAmount}, #{currency}
+        )
+    </insert>
+
+    <!-- 更新订单 -->
+    <update id="updateOrder" parameterType="AvuOrder">
+        UPDATE avu_order
+        <set>
+            <if test="sn != null">sn = #{sn},</if>
+            <if test="memberId != null">member_id = #{memberId},</if>
+            <if test="memberName != null">member_name = #{memberName},</if>
+            <if test="orderStatus != null">order_status = #{orderStatus},</if>
+            <if test="payStatus != null">pay_status = #{payStatus},</if>
+            <if test="deliverStatus != null">deliver_status = #{deliverStatus},</if>
+            <if test="transactionId != null">transaction_id = #{transactionId},</if>
+            <if test="paymentMethod != null">payment_method = #{paymentMethod},</if>
+            <if test="paymentTime != null">payment_time = #{paymentTime},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="billPrice != null">bill_price = #{billPrice},</if>
+            <if test="goodsPrice != null">goods_price = #{goodsPrice},</if>
+            <if test="freightPrice != null">freight_price = #{freightPrice},</if>
+            <if test="discountId != null">discount_id = #{discountId},</if>
+            <if test="discountPrice != null">discount_price = #{discountPrice},</if>
+            <if test="discountCode != null">discount_code = #{discountCode},</if>
+            <if test="goodsNum != null">goods_num = #{goodsNum},</if>
+            <if test="buyerRemark != null">buyer_remark = #{buyerRemark},</if>
+            <if test="cancelReason != null">cancel_reason = #{cancelReason},</if>
+            <if test="completeTime != null">complete_time = #{completeTime},</if>
+            <if test="payOrderNo != null">pay_order_no = #{payOrderNo},</if>
+            <if test="orderType != null">order_type = #{orderType},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="credits != null">credits = #{credits},</if>
+            <if test="paymentId != null">payment_id = #{paymentId},</if>
+            <if test="paymentStatus != null">payment_status = #{paymentStatus},</if>
+            <if test="actualAmount != null">actual_amount = #{actualAmount},</if>
+            <if test="currency != null">currency = #{currency},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除订单（逻辑删除） -->
+    <update id="deleteOrderById" parameterType="Long">
+        UPDATE avu_order SET del_flag = '2' WHERE id = #{id}
+    </update>
+
+</mapper>

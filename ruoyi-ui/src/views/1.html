@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI视频接口平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#0F172A',
+                        accent: '#3B82F6',
+                        dark: '#0F172A',
+                        darker: '#070B19',
+                        'dark-card': '#1E293B',
+                        'dark-hover': '#273449',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .sidebar-active {
+                @apply bg-primary/10 border-l-4 border-primary text-primary;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1;
+            }
+            .btn-primary {
+                @apply bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-lg transition-all duration-300;
+            }
+            .btn-secondary {
+                @apply bg-dark-card hover:bg-dark-hover text-white font-medium py-2 px-4 rounded-lg border border-gray-700 transition-all duration-300;
+            }
+            .input-dark {
+                @apply bg-dark-card border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all;
+            }
+        }
+    </style>
+</head>
+<body class="bg-darker text-gray-200 font-inter min-h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header class="bg-secondary border-b border-gray-800 sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-play-circle text-primary text-2xl"></i>
+                <h1 class="text-xl font-bold bg-gradient-to-r from-primary to-blue-400 bg-clip-text text-transparent">AI视频接口平台</h1>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-btn" class="lg:hidden text-gray-300 hover:text-white">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+            
+            <!-- 用户信息 (桌面端) -->
+            <div class="hidden lg:flex items-center space-x-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                        <span class="text-primary font-medium">U</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium">用户123456</p>
+                        <p class="text-xs text-gray-400">剩余积分: 1250</p>
+                    </div>
+                </div>
+                <button class="btn-primary">
+                    <i class="fa fa-plus mr-2"></i>充值积分
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- 侧边栏 -->
+        <aside id="sidebar" class="w-64 bg-secondary border-r border-gray-800 hidden lg:block transition-all duration-300 h-[calc(100vh-60px)] sticky top-[60px] overflow-y-auto">
+            <nav class="py-6 px-3">
+                <ul class="space-y-1">
+                    <!-- 首页 -->
+                    <li>
+                        <a href="#dashboard" class="sidebar-active flex items-center px-4 py-3 rounded-lg group transition-all">
+                            <i class="fa fa-home w-6 text-center mr-3 text-primary"></i>
+                            <span>首页</span>
+                        </a>
+                    </li>
+                    
+                    <!-- API接口测试 -->
+                    <li>
+                        <a href="#api-test" class="flex items-center px-4 py-3 rounded-lg group hover:bg-dark-hover transition-all">
+                            <i class="fa fa-code w-6 text-center mr-3 text-gray-400 group-hover:text-primary"></i>
+                            <span>API接口测试</span>
+                        </a>
+                    </li>
+                    
+                    <!-- API token生成 -->
+                    <li>
+                        <a href="#token-generate" class="flex items-center px-4 py-3 rounded-lg group hover:bg-dark-hover transition-all">
+                            <i class="fa fa-key w-6 text-center mr-3 text-gray-400 group-hover:text-primary"></i>
+                            <span>API token生成</span>
+                        </a>
+                    </li>
+                    
+                    <!-- AI积分购买 -->
+                    <li>
+                        <a href="#points-buy" class="flex items-center px-4 py-3 rounded-lg group hover:bg-dark-hover transition-all">
+                            <i class="fa fa-shopping-cart w-6 text-center mr-3 text-gray-400 group-hover:text-primary"></i>
+                            <span>AI积分购买</span>
+                        </a>
+                    </li>
+                    
+                    <!-- AI任务查询 -->
+                    <li>
+                        <a href="#task-query" class="flex items-center px-4 py-3 rounded-lg group hover:bg-dark-hover transition-all">
+                            <i class="fa fa-tasks w-6 text-center mr-3 text-gray-400 group-hover:text-primary"></i>
+                            <span>AI任务查询</span>
+                        </a>
+                    </li>
+                    
+                    <!-- AI积分日志 -->
+                    <li>
+                        <a href="#points-log" class="flex items-center px-4 py-3 rounded-lg group hover:bg-dark-hover transition-all">
+                            <i class="fa fa-history w-6 text-center mr-3 text-gray-400 group-hover:text-primary"></i>
+                            <span>AI积分日志</span>
+                        </a>
+                    </li>
+                    
+                    <!-- 分割线 -->
+                    <li class="my-4 border-t border-gray-800"></li>
+                    
+                    <!-- 系统设置 -->
+                    <li>
+                        <a href="#settings" class="flex items-center px-4 py-3 rounded-lg group hover:bg-dark-hover transition-all">
+                            <i class="fa fa-cog w-6 text-center mr-3 text-gray-400 group-hover:text-primary"></i>
+                            <span>系统设置</span>
+                        </a>
+                    </li>
+                    
+                    <!-- 帮助中心 -->
+                    <li>
+                        <a href="#help" class="flex items-center px-4 py-3 rounded-lg group hover:bg-dark-hover transition-all">
+                            <i class="fa fa-question-circle w-6 text-center mr-3 text-gray-400 group-hover:text-primary"></i>
+                            <span>帮助中心</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="flex-1 overflow-y-auto bg-darker p-6">
+            <!-- 首页内容 -->
+            <section id="dashboard" class="space-y-6">
+                <!-- 页面标题 -->
+                <div class="mb-6">
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold">控制台首页</h2>
+                    <p class="text-gray-400 mt-1">欢迎使用AI视频接口平台，高效管理您的API调用和积分</p>
+                </div>
+                
+                <!-- 数据概览卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 剩余积分 -->
+                    <div class="bg-dark-card rounded-xl p-6 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-400 text-sm">剩余积分</p>
+                                <h3 class="text-3xl font-bold mt-2">1,250</h3>
+                                <p class="text-green-500 text-sm mt-2 flex items-center">
+                                    <i class="fa fa-arrow-up mr-1"></i> 12% 较上月
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                                <i class="fa fa-coins text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- API调用次数 -->
+                    <div class="bg-dark-card rounded-xl p-6 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-400 text-sm">本月API调用</p>
+                                <h3 class="text-3xl font-bold mt-2">876</h3>
+                                <p class="text-red-500 text-sm mt-2 flex items-center">
+                                    <i class="fa fa-arrow-down mr-1"></i> 5% 较上月
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center">
+                                <i class="fa fa-exchange text-purple-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 活跃任务 -->
+                    <div class="bg-dark-card rounded-xl p-6 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-400 text-sm">活跃任务</p>
+                                <h3 class="text-3xl font-bold mt-2">12</h3>
+                                <p class="text-green-500 text-sm mt-2 flex items-center">
+                                    <i class="fa fa-arrow-up mr-1"></i> 8% 较昨日
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center">
+                                <i class="fa fa-play-circle text-green-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- API Token -->
+                    <div class="bg-dark-card rounded-xl p-6 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-400 text-sm">有效Token</p>
+                                <h3 class="text-3xl font-bold mt-2">3</h3>
+                                <p class="text-gray-400 text-sm mt-2 flex items-center">
+                                    <i class="fa fa-check-circle mr-1"></i> 全部正常
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-yellow-500/20 flex items-center justify-center">
+                                <i class="fa fa-key text-yellow-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 图表和最近活动 -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- 调用趋势图表 -->
+                    <div class="bg-dark-card rounded-xl p-6 lg:col-span-2 card-hover">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold text-lg">API调用趋势</h3>
+                            <div class="flex space-x-2">
+                                <button class="btn-secondary text-xs py-1 px-3">周</button>
+                                <button class="btn-primary text-xs py-1 px-3">月</button>
+                                <button class="btn-secondary text-xs py-1 px-3">年</button>
+                            </div>
+                        </div>
+                        <div class="h-80">
+                            <canvas id="apiCallChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- 最近活动 -->
+                    <div class="bg-dark-card rounded-xl p-6 card-hover">
+                        <h3 class="font-bold text-lg mb-6">最近活动</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3 pb-4 border-b border-gray-800">
+                                <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa fa-check text-green-500"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium">API调用成功</p>
+                                    <p class="text-xs text-gray-400 mt-1">视频生成任务 #876 完成，消耗10积分</p>
+                                    <p class="text-xs text-gray-500 mt-1">10分钟前</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3 pb-4 border-b border-gray-800">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa fa-key text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium">生成新Token</p>
+                                    <p class="text-xs text-gray-400 mt-1">创建了新的API访问令牌</p>
+                                    <p class="text-xs text-gray-500 mt-1">2小时前</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3 pb-4 border-b border-gray-800">
+                                <div class="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa fa-shopping-cart text-yellow-500"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium">积分充值</p>
+                                    <p class="text-xs text-gray-400 mt-1">成功充值1000积分，订单号：202412038765</p>
+                                    <p class="text-xs text-gray-500 mt-1">昨天 14:30</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa fa-times text-red-500"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium">API调用失败</p>
+                                    <p class="text-xs text-gray-400 mt-1">视频生成任务 #875 失败，原因：参数错误</p>
+                                    <p class="text-xs text-gray-500 mt-1">昨天 10:15</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="w-full mt-6 btn-secondary text-sm">
+                            查看全部活动
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 快速操作 -->
+                <div class="bg-dark-card rounded-xl p-6 card-hover">
+                    <h3 class="font-bold text-lg mb-6">快速操作</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <button class="btn-secondary flex flex-col items-center py-4">
+                            <i class="fa fa-code text-xl mb-2"></i>
+                            <span class="text-sm">测试API</span>
+                        </button>
+                        <button class="btn-secondary flex flex-col items-center py-4">
+                            <i class="fa fa-key text-xl mb-2"></i>
+                            <span class="text-sm">生成Token</span>
+                        </button>
+                        <button class="btn-secondary flex flex-col items-center py-4">
+                            <i class="fa fa-shopping-cart text-xl mb-2"></i>
+                            <span class="text-sm">购买积分</span>
+                        </button>
+                        <button class="btn-secondary flex flex-col items-center py-4">
+                            <i class="fa fa-tasks text-xl mb-2"></i>
+                            <span class="text-sm">查询任务</span>
+                        </button>
+                        <button class="btn-secondary flex flex-col items-center py-4">
+                            <i class="fa fa-history text-xl mb-2"></i>
+                            <span class="text-sm">积分日志</span>
+                        </button>
+                        <button class="btn-secondary flex flex-col items-center py-4">
+                            <i class="fa fa-file-text text-xl mb-2"></i>
+                            <span class="text-sm">API文档</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 其他页面内容（占位） -->
+            <section id="api-test" class="hidden space-y-6">
+                <div class="mb-6">
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold">API接口测试</h2>
+                    <p class="text-gray-400 mt-1">测试AI视频生成API的调用效果和参数配置</p>
+                </div>
+                
+                <div class="bg-dark-card rounded-xl p-6 card-hover">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- 参数配置 -->
+                        <div class="lg:col-span-1 space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">API端点</label>
+                                <select class="input-dark w-full">
+                                    <option>https://api.example.com/v1/video/create</option>
+                                    <option>https://api.example.com/v1/video/query</option>
+                                    <option>https://api.example.com/v1/video/cancel</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">API Token</label>
+                                <select class="input-dark w-full">
+                                    <option>token_1234567890abcdef</option>
+                                    <option>token_abcdef1234567890</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">视频标题</label>
+                                <input type="text" class="input-dark w-full" placeholder="请输入视频标题">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">视频描述</label>
+                                <textarea class="input-dark w-full h-24" placeholder="请输入视频描述/脚本"></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">视频时长 (秒)</label>
+                                <input type="number" class="input-dark w-full" placeholder="30" value="30">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">画质选择</label>
+                                <div class="flex space-x-2">
+                                    <label class="flex items-center space-x-2 bg-dark-hover p-2 rounded-lg">
+                                        <input type="radio" name="quality" checked class="accent-primary">
+                                        <span>720P</span>
+                                    </label>
+                                    <label class="flex items-center space-x-2 bg-dark-hover p-2 rounded-lg">
+                                        <input type="radio" name="quality" class="accent-primary">
+                                        <span>1080P</span>
+                                    </label>
+                                    <label class="flex items-center space-x-2 bg-dark-hover p-2 rounded-lg">
+                                        <input type="radio" name="quality" class="accent-primary">
+                                        <span>4K</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-3 pt-4">
+                                <button class="btn-primary flex-1">
+                                    <i class="fa fa-play mr-2"></i>发送请求
+                                </button>
+                                <button class="btn-secondary">
+                                    <i class="fa fa-refresh mr-2"></i>重置
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 响应结果 -->
+                        <div class="lg:col-span-2 space-y-4">
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-bold">响应结果</h3>
+                                <div class="flex space-x-2">
+                                    <button class="btn-secondary text-xs py-1 px-3">
+                                        <i class="fa fa-copy mr-1"></i>复制
+                                    </button>
+                                    <button class="btn-secondary text-xs py-1 px-3">
+                                        <i class="fa fa-download mr-1"></i>下载
+                                    </button>
+                                    <button class="btn-secondary text-xs py-1 px-3">
+                                        <i class="fa fa-trash mr-1"></i>清空
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-darker rounded-lg p-4 border border-gray-800 h-80 overflow-auto font-mono text-sm">
+                                <pre class="text-green-400">{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "task_id": "task_87654321",
+    "status": "processing",
+    "create_time": "2024-12-03 15:30:25",
+    "estimated_time": "5-10分钟",
+    "points_consumed": 10,
+    "video_url": "",
+    "progress": 0
+  },
+  "request_id": "req_9876543210"
+}</pre>
+                            </div>
+                            
+                            <!-- 响应状态 -->
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="bg-dark-hover rounded-lg p-4">
+                                    <p class="text-gray-400 text-xs">状态码</p>
+                                    <p class="text-xl font-bold text-green-500">200</p>
+                                </div>
+                                <div class="bg-dark-hover rounded-lg p-4">
+                                    <p class="text-gray-400 text-xs">响应时间</p>
+                                    <p class="text-xl font-bold">328ms</p>
+                                </div>
+                                <div class="bg-dark-hover rounded-lg p-4">
+                                    <p class="text-gray-400 text-xs">消耗积分</p>
+                                    <p class="text-xl font-bold">10</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 其他菜单页面占位 -->
+            <section id="token-generate" class="hidden">
+                <div class="mb-6">
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold">API token生成</h2>
+                    <p class="text-gray-400 mt-1">创建和管理您的API访问令牌</p>
+                </div>
+                <!-- 这里可以添加token生成的具体内容 -->
+                <div class="bg-dark-card rounded-xl p-6 card-hover">
+                    <p class="text-center text-gray-400 py-12">Token生成页面内容将在后续开发中完善</p>
+                </div>
+            </section>
+            
+            <section id="points-buy" class="hidden">
+                <div class="mb-6">
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold">AI积分购买</h2>
+                    <p class="text-gray-400 mt-1">充值积分以使用AI视频生成服务</p>
+                </div>
+                <!-- 这里可以添加积分购买的具体内容 -->
+                <div class="bg-dark-card rounded-xl p-6 card-hover">
+                    <p class="text-center text-gray-400 py-12">积分购买页面内容将在后续开发中完善</p>
+                </div>
+            </section>
+            
+            <section id="task-query" class="hidden">
+                <div class="mb-6">
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold">AI任务查询</h2>
+                    <p class="text-gray-400 mt-1">查询和管理您的AI视频生成任务</p>
+                </div>
+                <!-- 这里可以添加任务查询的具体内容 -->
+                <div class="bg-dark-card rounded-xl p-6 card-hover">
+                    <p class="text-center text-gray-400 py-12">任务查询页面内容将在后续开发中完善</p>
+                </div>
+            </section>
+            
+            <section id="points-log" class="hidden">
+                <div class="mb-6">
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold">AI积分日志</h2>
+                    <p class="text-gray-400 mt-1">查看您的积分消费和充值记录</p>
+                </div>
+                <!-- 这里可以添加积分日志的具体内容 -->
+                <div class="bg-dark-card rounded-xl p-6 card-hover">
+                    <p class="text-center text-gray-400 py-12">积分日志页面内容将在后续开发中完善</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-secondary border-t border-gray-800 py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-gray-400 text-sm">© 2024 AI视频接口平台. 保留所有权利</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-github text-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-document text-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-support text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 侧边栏菜单切换
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航菜单切换
+            const menuLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('main > section');
+            
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 移除所有激活状态
+                    menuLinks.forEach(l => l.classList.remove('sidebar-active'));
+                    sections.forEach(s => s.classList.add('hidden'));
+                    
+                    // 添加当前激活状态
+                    this.classList.add('sidebar-active');
+                    const targetId = this.getAttribute('href').substring(1);
+                    document.getElementById(targetId).classList.remove('hidden');
+                    
+                    // 移动端关闭菜单
+                    if (window.innerWidth < 1024) {
+                        document.getElementById('sidebar').classList.add('hidden');
+                    }
+                });
+            });
+            
+            // 移动端菜单切换
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const sidebar = document.getElementById('sidebar');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('hidden');
+                sidebar.classList.toggle('fixed');
+                sidebar.classList.toggle('inset-0');
+                sidebar.classList.toggle('z-40');
+            });
+            
+            // 初始化图表
+            const ctx = document.getElementById('apiCallChart').getContext('2d');
+            const apiCallChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['1日', '5日', '10日', '15日', '20日', '25日', '30日'],
+                    datasets: [{
+                        label: 'API调用次数',
+                        data: [65, 78, 90, 120, 85, 105, 98],
+                        borderColor: '#165DFF',
+                        backgroundColor: 'rgba(22, 93, 255, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 2
+                    }, {
+                        label: '成功次数',
+                        data: [58, 70, 82, 110, 78, 95, 90],
+                        borderColor: '#22c55e',
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#e2e8f0'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)'
+                            },
+                            ticks: {
+                                color: '#94a3b8'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)'
+                            },
+                            ticks: {
+                                color: '#94a3b8'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 窗口大小变化处理
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 1024) {
+                    sidebar.classList.remove('hidden', 'fixed', 'inset-0', 'z-40');
+                    sidebar.classList.add('block');
+                } else if (!sidebar.classList.contains('hidden')) {
+                    sidebar.classList.add('fixed', 'inset-0', 'z-40');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

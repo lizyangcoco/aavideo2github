@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.AvuCustomerPointLogMapper">
+
+    <resultMap type="AvuCustomerPointLog" id="AvuCustomerPointLogResult">
+        <result property="id"    column="id"    />
+        <result property="customerId"    column="customer_id"    />
+        <result property="avuPoint"    column="avu_point"    />
+        <result property="svuPoint"    column="svu_point"    />
+        <result property="avuTaskId"    column="avu_task_id"    />
+        <result property="sviTaskId"    column="svi_task_id"    />
+        <result property="avuTaskStatus"    column="avu_task_status"    />
+        <result property="sviTaskStatus"    column="svi_task_status"    />
+        <result property="avuPointBefore"    column="avu_point_before"    />
+        <result property="avuPointAfter"    column="avu_point_after"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="requestId"    column="request_id"    />
+        <result property="status"    column="status"    />
+        <result property="type"    column="type"    />
+        <result property="reason"    column="reason"    />
+    </resultMap>
+
+    <sql id="selectAvuCustomerPointLogVo">
+        SELECT id, customer_id, avu_point, svu_point, avu_task_id, svi_task_id, avu_task_status, svi_task_status, avu_point_before, avu_point_after, create_by, create_time, request_id, status,type,reason
+        FROM avu_customer_point_log
+    </sql>
+
+    <select id="selectAvuCustomerPointLogList" parameterType="AvuCustomerPointLog" resultMap="AvuCustomerPointLogResult">
+        <include refid="selectAvuCustomerPointLogVo"/>
+        <where>
+            <if test="customerId != null "> and customer_id = #{customerId}</if>
+            <if test="avuPoint != null "> and avu_point = #{avuPoint}</if>
+            <if test="svuPoint != null "> and svu_point = #{svuPoint}</if>
+            <if test="avuTaskId != null  and avuTaskId != ''"> and avu_task_id = #{avuTaskId}</if>
+            <if test="sviTaskId != null  and sviTaskId != ''"> and svi_task_id = #{sviTaskId}</if>
+            <if test="avuTaskStatus != null "> and avu_task_status = #{avuTaskStatus}</if>
+            <if test="sviTaskStatus != null "> and svi_task_status = #{sviTaskStatus}</if>
+            <if test="avuPointBefore != null "> and avu_point_before = #{avuPointBefore}</if>
+            <if test="avuPointAfter != null "> and avu_point_after = #{avuPointAfter}</if>
+            <if test="requestId != null  and requestId != ''"> and request_id = #{requestId}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="type != null "> and type = #{type}</if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectAvuCustomerPointLogById" parameterType="Long" resultMap="AvuCustomerPointLogResult">
+        <include refid="selectAvuCustomerPointLogVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertAvuCustomerPointLog" parameterType="AvuCustomerPointLog" useGeneratedKeys="true" keyProperty="id">
+        insert into avu_customer_point_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">customer_id,</if>
+            <if test="avuPoint != null">avu_point,</if>
+            <if test="svuPoint != null">svu_point,</if>
+            <if test="avuTaskId != null">avu_task_id,</if>
+            <if test="sviTaskId != null">svi_task_id,</if>
+            <if test="avuTaskStatus != null">avu_task_status,</if>
+            <if test="sviTaskStatus != null">svi_task_status,</if>
+            <if test="avuPointBefore != null">avu_point_before,</if>
+            <if test="avuPointAfter != null">avu_point_after,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="requestId != null and requestId != ''">request_id,</if>
+            <if test="status != null">status,</if>
+            <if test="type != null">type,</if>
+            <if test="reason != null">reason,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">#{customerId},</if>
+            <if test="avuPoint != null">#{avuPoint},</if>
+            <if test="svuPoint != null">#{svuPoint},</if>
+            <if test="avuTaskId != null">#{avuTaskId},</if>
+            <if test="sviTaskId != null">#{sviTaskId},</if>
+            <if test="avuTaskStatus != null">#{avuTaskStatus},</if>
+            <if test="sviTaskStatus != null">#{sviTaskStatus},</if>
+            <if test="avuPointBefore != null">#{avuPointBefore},</if>
+            <if test="avuPointAfter != null">#{avuPointAfter},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="requestId != null and requestId != ''">#{requestId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="type != null">#{type},</if>
+            <if test="reason != null">#{reason},</if>
+        </trim>
+    </insert>
+
+    <update id="updateAvuCustomerPointLog" parameterType="AvuCustomerPointLog">
+        update avu_customer_point_log
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="avuPoint != null">avu_point = #{avuPoint},</if>
+            <if test="svuPoint != null">svu_point = #{svuPoint},</if>
+            <if test="avuTaskId != null">avu_task_id = #{avuTaskId},</if>
+            <if test="sviTaskId != null">svi_task_id = #{sviTaskId},</if>
+            <if test="avuTaskStatus != null">avu_task_status = #{avuTaskStatus},</if>
+            <if test="sviTaskStatus != null">svi_task_status = #{sviTaskStatus},</if>
+            <if test="avuPointBefore != null">avu_point_before = #{avuPointBefore},</if>
+            <if test="avuPointAfter != null">avu_point_after = #{avuPointAfter},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="requestId != null and requestId != ''">request_id = #{requestId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="reason != null">reason = #{reason},</if>
+
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateAvuCustomerPointLogByRequestId" parameterType="AvuCustomerPointLog">
+        update avu_customer_point_log
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="avuPoint != null">avu_point = #{avuPoint},</if>
+            <if test="svuPoint != null">svu_point = #{svuPoint},</if>
+            <if test="avuTaskId != null">avu_task_id = #{avuTaskId},</if>
+            <if test="sviTaskId != null">svi_task_id = #{sviTaskId},</if>
+            <if test="avuTaskStatus != null">avu_task_status = #{avuTaskStatus},</if>
+            <if test="sviTaskStatus != null">svi_task_status = #{sviTaskStatus},</if>
+            <if test="avuPointBefore != null">avu_point_before = #{avuPointBefore},</if>
+            <if test="avuPointAfter != null">avu_point_after = #{avuPointAfter},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="requestId != null and requestId != ''">request_id = #{requestId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="reason != null">reason = #{reason},</if>
+
+        </trim>
+        where request_id = #{requestId}
+    </update>
+
+    <delete id="deleteAvuCustomerPointLogById" parameterType="Long">
+        delete from avu_customer_point_log where id = #{id}
+    </delete>
+
+    <delete id="deleteAvuCustomerPointLogByIds" parameterType="String">
+        delete from avu_customer_point_log where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="selectAvuCustomerPointLogByRequestId" parameterType="String" resultMap="AvuCustomerPointLogResult">
+                <include refid="selectAvuCustomerPointLogVo"/>
+    where request_id = #{requestId}
+    </select>
+
+
+
+
+
+</mapper>

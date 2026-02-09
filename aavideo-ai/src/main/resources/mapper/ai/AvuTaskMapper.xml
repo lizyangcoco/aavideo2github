@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.ai.mapper.AvuTaskMapper">
+
+    <resultMap type="com.ruoyi.ai.domain.AvuTaskEntity" id="AvuTaskResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="taskId"    column="task_id"    />
+        <result property="auTaskId"    column="au_task_id"    />
+        <result property="state"    column="state"    />
+        <result property="reqRoute"    column="req_route"    />
+        <result property="reqParams"    column="req_params"    />
+        <result property="pointsDeducted"    column="points_deducted"    />
+        <result property="retryCount"    column="retry_count"    />
+        <result property="nextRetryTime"    column="next_retry_time"    />
+        <result property="resultUrl"    column="result_url"    />
+        <result property="callbackUrl"    column="callback_url"    />
+        <result property="errorCode"    column="error_code"    />
+        <result property="errorMsg"    column="error_msg"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectAvuTaskVo">
+        select id, user_id , task_id, au_task_id, state, req_route, req_params, points_deducted, retry_count, next_retry_time, result_url, callback_url, error_code, error_msg, del_flag, create_by, create_time, update_by, update_time from avu_task
+    </sql>
+
+    <insert id="insertAvuTask" parameterType="com.ruoyi.ai.domain.AvuTaskEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into avu_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="taskId != null and taskId != ''">task_id,</if>
+            <if test="auTaskId != null and auTaskId != ''">au_task_id,</if>
+            <if test="state != null">state,</if>
+            <if test="reqRoute != null and reqRoute != ''">req_route,</if>
+            <if test="reqParams != null and reqParams != ''">req_params,</if>
+            <if test="pointsDeducted != null">points_deducted,</if>
+            <if test="retryCount != null">retry_count,</if>
+            <if test="nextRetryTime != null">next_retry_time,</if>
+            <if test="resultUrl != null and resultUrl != ''">result_url,</if>
+            <if test="callbackUrl != null and callbackUrl != ''">callback_url,</if>
+            <if test="errorCode != null and errorCode != ''">error_code,</if>
+            <if test="errorMsg != null and errorMsg != ''">error_msg,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null and updateBy != ''">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="taskId != null and taskId != ''">#{taskId},</if>
+            <if test="auTaskId != null and auTaskId != ''">#{auTaskId},</if>
+            <if test="state != null">#{state},</if>
+            <if test="reqRoute != null and reqRoute != ''">#{reqRoute},</if>
+            <if test="reqParams != null and reqParams != ''">#{reqParams},</if>
+            <if test="pointsDeducted != null">#{pointsDeducted},</if>
+            <if test="retryCount != null">#{retryCount},</if>
+            <if test="nextRetryTime != null">#{nextRetryTime},</if>
+            <if test="resultUrl != null and resultUrl != ''">#{resultUrl},</if>
+            <if test="callbackUrl != null and callbackUrl != ''">#{callbackUrl},</if>
+            <if test="errorCode != null and errorCode != ''">#{errorCode},</if>
+            <if test="errorMsg != null and errorMsg != ''">#{errorMsg},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateAvuTask" parameterType="com.ruoyi.ai.domain.AvuTaskEntity">
+        update avu_task
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="taskId != null and taskId != ''">task_id = #{taskId},</if>
+            <if test="auTaskId != null and auTaskId != ''">au_task_id = #{auTaskId},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="reqRoute != null and reqRoute != ''">req_route = #{reqRoute},</if>
+            <if test="reqParams != null and reqParams != ''">req_params = #{reqParams},</if>
+            <if test="pointsDeducted != null">points_deducted = #{pointsDeducted},</if>
+            <if test="retryCount != null">retry_count = #{retryCount},</if>
+            <if test="nextRetryTime != null">next_retry_time = #{nextRetryTime},</if>
+            <if test="resultUrl != null and resultUrl != ''">result_url = #{resultUrl},</if>
+            <if test="callbackUrl != null and callbackUrl != ''">callback_url = #{callbackUrl},</if>
+            <if test="errorCode != null and errorCode != ''">error_code = #{errorCode},</if>
+            <if test="errorMsg != null and errorMsg != ''">error_msg = #{errorMsg},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <select id="selectAvuTaskById" parameterType="Long" resultMap="AvuTaskResult">
+        <include refid="selectAvuTaskVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectAvuTaskList" parameterType="com.ruoyi.ai.domain.AvuTaskEntity" resultMap="AvuTaskResult">
+        <include refid="selectAvuTaskVo"/>
+        <where>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="taskId != null  and taskId != ''"> and task_id = #{taskId}</if>
+            <if test="auTaskId != null  and auTaskId != ''"> and au_task_id = #{auTaskId}</if>
+            <if test="state != null "> and state = #{state}</if>
+            <if test="reqRoute != null  and reqRoute != ''"> and req_route = #{reqRoute}</if>
+            <if test="reqParams != null  and reqParams != ''"> and req_params = #{reqParams}</if>
+            <if test="pointsDeducted != null "> and points_deducted = #{pointsDeducted}</if>
+            <if test="retryCount != null "> and retry_count = #{retryCount}</if>
+            <if test="nextRetryTime != null  and nextRetryTime != ''"> and next_retry_time = #{nextRetryTime}</if>
+            <if test="resultUrl != null  and resultUrl != ''"> and result_url = #{resultUrl}</if>
+            <if test="callbackUrl != null  and callbackUrl != ''"> and callback_url = #{callbackUrl}</if>
+            <if test="errorCode != null  and errorCode != ''"> and error_code = #{errorCode}</if>
+            <if test="errorMsg != null  and errorMsg != ''"> and error_msg = #{errorMsg}</if>
+        </where>
+        order by update_time desc
+    </select>
+    <select id="getByTaskId" resultMap="AvuTaskResult">
+        <include refid="selectAvuTaskVo"/>
+        where task_id = #{taskId}
+    </select>
+    <select id="getByAuTaskId" resultMap="AvuTaskResult">
+        select * from avu_task where au_task_id = #{auTaskId}
+    </select>
+    <select id="selectVideoResultTask" resultType="com.ruoyi.ai.domain.AvuTaskEntity">
+        <include refid="selectAvuTaskVo"/>
+        <where>
+            <if test="states != null and states.size() > 0">
+                and state in
+                <foreach collection="states" item="state" open="(" separator="," close=")">
+                    #{state}
+                </foreach>
+            </if>
+            <if test="startTime != null and startTime != ''">
+                and create_time <![CDATA[ >= ]]> #{startTime}
+            </if>
+            <if test="endTime != null and endTime != ''">
+                and create_time <![CDATA[ < ]]> #{endTime}
+            </if>
+            and del_flag = 0
+        </where>
+        order by create_time desc
+    </select>
+</mapper>

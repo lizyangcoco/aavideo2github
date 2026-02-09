@@ -1,0 +1,163 @@
+// 主色调
+$primary: #165DFF;
+$secondary: #0F172A;
+$accent: #3B82F6;
+$dark: #0F172A;
+$darker: #070B19;
+$dark-card: #1E293B;
+$dark-hover: #273449;
+
+// 基础颜色
+$blue:#324157;
+$light-blue:#3A71A8;
+$red:#C03639;
+$pink: #E65D6E;
+$green: #30B08F;
+$tiffany: #4AB7BD;
+$yellow:#FEC171;
+$panGreen: #30B08F;
+
+// 默认菜单主题风格 - AI深黑风格
+$base-menu-color:#E2E8F0;
+$base-menu-color-active:#165DFF;  // 主色调激活色
+$base-menu-background:#0F172A;    // 深黑色背景
+$base-logo-title-color: #ffffff;
+
+$base-menu-light-color:rgba(0,0,0,.70);
+$base-menu-light-background:#ffffff;
+$base-logo-light-title-color: #001529;
+
+$base-sub-menu-background:#0F172A;  // 与主菜单相同的背景
+$base-sub-menu-hover:#1E293B;       // 悬停背景
+
+// 自定义暗色菜单风格
+/**
+$base-menu-color:hsla(0,0%,100%,.65);
+$base-menu-color-active:#fff;
+$base-menu-background:#001529;
+$base-logo-title-color: #ffffff;
+
+$base-menu-light-color:rgba(0,0,0,.70);
+$base-menu-light-background:#ffffff;
+$base-logo-light-title-color: #001529;
+
+$base-sub-menu-background:#000c17;
+$base-sub-menu-hover:#001528;
+*/
+
+$base-sidebar-width: 200px;
+
+// the :export directive is the magic sauce for webpack
+// https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
+:export {
+  menuColor: $base-menu-color;
+  menuLightColor: $base-menu-light-color;
+  menuColorActive: $base-menu-color-active;
+  menuBackground: $base-menu-background;
+  menuLightBackground: $base-menu-light-background;
+  subMenuBackground: $base-sub-menu-background;
+  subMenuHover: $base-sub-menu-hover;
+  sideBarWidth: $base-sidebar-width;
+  logoTitleColor: $base-logo-title-color;
+  logoLightTitleColor: $base-logo-light-title-color;
+  primary: $primary;
+  secondary: $secondary;
+  accent: $accent;
+  dark: $dark;
+  darker: $darker;
+  darkCard: $dark-card;
+  darkHover: $dark-hover;
+}
+
+// 全局工具类定义
+body {
+  font-family: 'Inter', 'system-ui', 'sans-serif';
+  background-color: $darker;
+  color: #E2E8F0;
+}
+
+// 卡片悬停效果
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 40px rgba(22, 93, 255, 0.2);
+    transform: translateY(-1px);
+  }
+}
+
+// 侧边栏激活状态
+.sidebar-active {
+  background-color: rgba(22, 93, 255, 0.1);
+  border-left: 4px solid #165DFF;
+  color: #165DFF;
+}
+
+// 按钮样式
+.btn-primary {
+  background-color: #165DFF;
+  color: #FFFFFF;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &:hover {
+    background-color: rgba(22, 93, 255, 0.9);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(22, 93, 255, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-secondary {
+  background-color: #1E293B;
+  color: #FFFFFF;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  border: 1px solid #333333;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &:hover {
+    background-color: #273449;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// 输入框样式
+.input-dark {
+  background-color: #1E293B;
+  border: 1px solid #333333;
+  color: #FFFFFF;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #165DFF;
+    box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.2);
+  }
+
+  &:hover {
+    border-color: #475569;
+  }
+}

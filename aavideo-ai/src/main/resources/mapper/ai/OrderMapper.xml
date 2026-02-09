@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.pay.mapper.OrderMapper">
+
+    <insert id="save" parameterType="com.ruoyi.pay.domain.OrderEntity" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO avu_order (
+        sn,
+        member_id,
+        member_name,
+        order_status,
+        pay_status,
+        deliver_status,
+        transaction_id,
+        payment_method,
+        payment_time,
+        consignee_name,
+        consignee_mobile,
+        delivery_method,
+        consignee_address_path,
+        consignee_address_id_path,
+        consignee_detail,
+        total_amount,
+        bill_price,
+        goods_price,
+        freight_price,
+        discount_id,
+        discount_price,
+        discount_code,
+        update_price,
+        logistics_no,
+        logistics_code,
+        logistics_name,
+        weight,
+        goods_num,
+        buyer_remark,
+        cancel_reason,
+        complete_time,
+        logistics_time,
+        pay_order_no,
+        need_receipt,
+        order_type,
+        order_promotion_type,
+        price_detail,
+        can_return,
+        verification_code,
+        qr_code,
+        store_address_path,
+        store_address_mobile,
+        store_address_center,
+        create_by,
+        create_time,
+        del_flag,
+        update_by,
+        update_time,
+        remark,
+        poster_id,
+        credits,
+        payment_id,
+        payment_status,
+        actual_amount,
+        currency
+        ) VALUES (
+        #{sn},
+        #{memberId},
+        #{memberName},
+        #{orderStatus},
+        #{payStatus},
+        #{deliverStatus},
+        #{transactionId},
+        #{paymentMethod},
+        #{paymentTime},
+        #{consigneeName},
+        #{consigneeMobile},
+        #{deliveryMethod},
+        #{consigneeAddressPath},
+        #{consigneeAddressIdPath},
+        #{consigneeDetail},
+        #{totalAmount},
+        #{billPrice},
+        #{goodsPrice},
+        #{freightPrice},
+        #{discountId},
+        #{discountPrice},
+        #{discountCode},
+        #{updatePrice},
+        #{logisticsNo},
+        #{logisticsCode},
+        #{logisticsName},
+        #{weight},
+        #{goodsNum},
+        #{buyerRemark},
+        #{cancelReason},
+        #{completeTime},
+        #{logisticsTime},
+        #{payOrderNo},
+        #{needReceipt},
+        #{orderType},
+        #{orderPromotionType},
+        #{priceDetail},
+        #{canReturn},
+        #{verificationCode},
+        #{qrCode},
+        #{storeAddressPath},
+        #{storeAddressMobile},
+        #{storeAddressCenter},
+        #{createBy},
+        #{createTime},
+        #{delFlag},
+        #{updateBy},
+        #{updateTime},
+        #{remark},
+        #{posterId},
+
+        #{credits},
+        #{paymentId},
+        #{paymentStatus},
+        #{actualAmount},
+        #{currency}
+        )
+    </insert>
+    <resultMap type="com.ruoyi.pay.domain.OrderEntity" id="OrderResult">
+        <result property="id" column="id" javaType="Long"/>
+        <result property="sn" column="sn" javaType="String" jdbcType="VARCHAR"/>
+        <result property="memberName" column="member_name" javaType="String"/>
+        <result property="orderStatus" column="order_status" javaType="String"/>
+        <result property="payStatus" column="pay_status" javaType="String"/>
+        <result property="deliverStatus" column="deliver_status" javaType="String"/>
+        <result property="transactionId" column="transaction_id" javaType="String"/>
+        <result property="paymentMethod" column="payment_method" javaType="String"/>
+        <result property="paymentTime" column="payment_time" javaType="Date"/>
+        <result property="consigneeName" column="consignee_name" javaType="String"/>
+        <result property="consigneeMobile" column="consignee_mobile" javaType="String"/>
+        <result property="deliveryMethod" column="delivery_method" javaType="String"/>
+        <result property="consigneeAddressPath" column="consignee_address_path" javaType="String"/>
+        <result property="consigneeAddressIdPath" column="consignee_address_id_path" javaType="String"/>
+        <result property="consigneeDetail" column="consignee_detail" javaType="String"/>
+        <result property="totalAmount" column="total_amount" javaType="BigDecimal"/>
+        <result property="billPrice" column="bill_price" javaType="BigDecimal"/>
+        <result property="goodsPrice" column="goods_price" javaType="BigDecimal"/>
+        <result property="freightPrice" column="freight_price" javaType="BigDecimal"/>
+        <result property="discountId" column="discount_id" javaType="Long"/>
+        <result property="discountPrice" column="discount_price" javaType="BigDecimal"/>
+        <result property="discountCode" column="discount_code" javaType="String"/>
+        <result property="updatePrice" column="update_price" javaType="BigDecimal"/>
+        <result property="logisticsNo" column="logistics_no" javaType="String"/>
+        <result property="logisticsCode" column="logistics_code" javaType="String"/>
+        <result property="logisticsName" column="logistics_name" javaType="String"/>
+        <result property="weight" column="weight" javaType="BigDecimal"/>
+        <result property="goodsNum" column="goods_num" javaType="Long"/>
+        <result property="buyerRemark" column="buyer_remark" javaType="String"/>
+        <result property="cancelReason" column="cancel_reason" javaType="String"/>
+        <result property="completeTime" column="complete_time" javaType="Date"/>
+        <result property="logisticsTime" column="logistics_time" javaType="Date"/>
+        <result property="payOrderNo" column="pay_order_no" javaType="String"/>
+        <result property="needReceipt" column="need_receipt" javaType="Integer"/>
+        <result property="orderType" column="order_type" javaType="String"/>
+        <result property="orderPromotionType" column="order_promotion_type" javaType="String"/>
+        <result property="priceDetail" column="price_detail" javaType="String"/>
+        <result property="canReturn" column="can_return" javaType="Integer"/>
+        <result property="verificationCode" column="verification_code" javaType="String"/>
+        <result property="qrCode" column="qr_code" javaType="String"/>
+        <result property="storeAddressPath" column="store_address_path" javaType="String"/>
+        <result property="storeAddressMobile" column="store_address_mobile" javaType="String"/>
+        <result property="storeAddressCenter" column="store_address_center" javaType="String"/>
+        <result property="createBy" column="create_by" javaType="String"/>
+        <result property="createTime" column="create_time" javaType="Date"/>
+        <result property="delFlag" column="del_flag" javaType="String"/>
+        <result property="updateBy" column="update_by" javaType="String"/>
+        <result property="updateTime" column="update_time" javaType="Date"/>
+        <result property="remark" column="remark" javaType="String"/>
+        <result property="posterId" column="poster_id" javaType="Long"/>
+        <result property="credits" column="credits" javaType="Integer"/>
+        <result property="paymentId" column="payment_id" javaType="String"/>
+        <result property="paymentStatus" column="payment_status" javaType="String"/>
+        <result property="actualAmount" column="actual_amount" javaType="BigDecimal"/>
+        <result property="currency" column="currency" javaType="String"/>
+    </resultMap>
+
+
+    <select id="selectByOrderSn" parameterType="string" resultMap="OrderResult">
+        SELECT * FROM avu_order
+        WHERE sn = #{orderSn}
+        AND del_flag = '0'
+        LIMIT 1
+    </select>
+    <select id="selectByOrderSnV2" resultType="com.ruoyi.pay.data.OrderVO">
+        SELECT
+        id,
+        sn,
+        member_id as memberId,
+        member_name as memberName,
+        order_status as orderStatus,
+        pay_status as payStatus,
+        deliver_status as deliverStatus,
+        transaction_id as transactionId,
+        payment_method as paymentMethod,
+        payment_time as paymentTime,
+        consignee_name as consigneeName,
+        consignee_mobile as consigneeMobile,
+        delivery_method as deliveryMethod,
+        consignee_address_path as consigneeAddressPath,
+        consignee_address_id_path as consigneeAddressIdPath,
+        consignee_detail as consigneeDetail,
+        total_amount as totalAmount,
+        bill_price as billPrice,
+        goods_price as goodsPrice,
+        freight_price as freightPrice,
+        discount_id as discountId,
+        discount_price as discountPrice,
+        discount_code as discountCode,
+        update_price as updatePrice,
+        logistics_no as logisticsNo,
+        logistics_code as logisticsCode,
+        logistics_name as logisticsName,
+        weight as weight,
+        goods_num as goodsNum,
+        buyer_remark as buyerRemark,
+        cancel_reason as cancelReason,
+        complete_time as completeTime,
+        logistics_time as logisticsTime,
+        pay_order_no as payOrderNo,
+        need_receipt as needReceipt,
+        order_type as orderType,
+        order_promotion_type as orderPromotionType,
+        price_detail as priceDetail,
+        can_return as canReturn,
+        verification_code as verificationCode,
+        qr_code as qrCode,
+        store_address_path as storeAddressPath,
+        store_address_mobile as storeAddressMobile,
+        store_address_center as storeAddressCenter,
+        create_by as createBy,
+        create_time as createTime,
+        del_flag as delFlag,
+        update_by as updateBy,
+        update_time as updateTime,
+        remark,
+        poster_id as posterId,
+        credits as  credits,
+        payment_id as paymentId,
+        payment_status as paymentStatus,
+        actual_amount as actualAmount,
+        currency
+        FROM avu_order
+        WHERE sn = #{orderSn}
+        AND del_flag = '0'
+        LIMIT 1
+    </select>
+
+    <select id="selectByOrderPayOrderNoV2" resultType="com.ruoyi.pay.data.OrderVO">
+        SELECT
+            id,
+            sn,
+            member_id as memberId,
+            member_name as memberName,
+            order_status as orderStatus,
+            pay_status as payStatus,
+            deliver_status as deliverStatus,
+            transaction_id as transactionId,
+            payment_method as paymentMethod,
+            payment_time as paymentTime,
+            consignee_name as consigneeName,
+            consignee_mobile as consigneeMobile,
+            delivery_method as deliveryMethod,
+            consignee_address_path as consigneeAddressPath,
+            consignee_address_id_path as consigneeAddressIdPath,
+            consignee_detail as consigneeDetail,
+            total_amount as totalAmount,
+            bill_price as billPrice,
+            goods_price as goodsPrice,
+            freight_price as freightPrice,
+            discount_id as discountId,
+            discount_price as discountPrice,
+            discount_code as discountCode,
+            update_price as updatePrice,
+            logistics_no as logisticsNo,
+            logistics_code as logisticsCode,
+            logistics_name as logisticsName,
+            weight as weight,
+            goods_num as goodsNum,
+            buyer_remark as buyerRemark,
+            cancel_reason as cancelReason,
+            complete_time as completeTime,
+            logistics_time as logisticsTime,
+            pay_order_no as payOrderNo,
+            need_receipt as needReceipt,
+            order_type as orderType,
+            order_promotion_type as orderPromotionType,
+            price_detail as priceDetail,
+            can_return as canReturn,
+            verification_code as verificationCode,
+            qr_code as qrCode,
+            store_address_path as storeAddressPath,
+            store_address_mobile as storeAddressMobile,
+            store_address_center as storeAddressCenter,
+            create_by as createBy,
+            create_time as createTime,
+            del_flag as delFlag,
+            update_by as updateBy,
+            update_time as updateTime,
+            remark,
+            poster_id as posterId,
+            credits as  credits,
+            payment_id as paymentId,
+            payment_status as paymentStatus,
+            actual_amount as actualAmount,
+            currency
+        FROM avu_order
+        WHERE pay_order_no = #{orderSn}
+          AND del_flag = '0'
+            LIMIT 1
+    </select>
+
+
+    <!-- 根据ID更新订单 -->
+    <update id="updateById" parameterType="com.ruoyi.pay.domain.OrderEntity">
+        UPDATE avu_order
+        <set>
+            <if test="sn != null and sn != ''">sn = #{sn},</if>
+            <if test="memberId != null and memberId != ''">member_id = #{memberId},</if>
+            <if test="memberName != null and memberName != ''">member_name = #{memberName},</if>
+            <if test="orderStatus != null and orderStatus != ''">order_status = #{orderStatus},</if>
+            <if test="payStatus != null and payStatus != ''">pay_status = #{payStatus},</if>
+            <if test="deliverStatus != null and deliverStatus != ''">deliver_status = #{deliverStatus},</if>
+            <if test="transactionId != null and transactionId != ''">transaction_id = #{transactionId},</if>
+            <if test="paymentMethod != null and paymentMethod != ''">payment_method = #{paymentMethod},</if>
+            <if test="paymentTime != null">payment_time = #{paymentTime},</if>
+            <if test="consigneeName != null and consigneeName != ''">consignee_name = #{consigneeName},</if>
+            <if test="consigneeMobile != null and consigneeMobile != ''">consignee_mobile = #{consigneeMobile},</if>
+            <if test="deliveryMethod != null and deliveryMethod != ''">delivery_method = #{deliveryMethod},</if>
+            <if test="consigneeAddressPath != null and consigneeAddressPath != ''">consignee_address_path = #{consigneeAddressPath},</if>
+            <if test="consigneeAddressIdPath != null and consigneeAddressIdPath != ''">consignee_address_id_path = #{consigneeAddressIdPath},</if>
+            <if test="consigneeDetail != null and consigneeDetail != ''">consignee_detail = #{consigneeDetail},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="billPrice != null">bill_price = #{billPrice},</if>
+            <if test="goodsPrice != null">goods_price = #{goodsPrice},</if>
+            <if test="freightPrice != null">freight_price = #{freightPrice},</if>
+            <if test="discountId != null">discount_id = #{discountId},</if>
+            <if test="discountPrice != null">discount_price = #{discountPrice},</if>
+            <if test="discountCode != null and discountCode != ''">discount_code = #{discountCode},</if>
+            <if test="updatePrice != null">update_price = #{updatePrice},</if>
+            <if test="logisticsNo != null and logisticsNo != ''">logistics_no = #{logisticsNo},</if>
+            <if test="logisticsCode != null and logisticsCode != ''">logistics_code = #{logisticsCode},</if>
+            <if test="logisticsName != null and logisticsName != ''">logistics_name = #{logisticsName},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="goodsNum != null">goods_num = #{goodsNum},</if>
+            <if test="buyerRemark != null and buyerRemark != ''">buyer_remark = #{buyerRemark},</if>
+            <if test="cancelReason != null and cancelReason != ''">cancel_reason = #{cancelReason},</if>
+            <if test="completeTime != null">complete_time = #{completeTime},</if>
+            <if test="logisticsTime != null">logistics_time = #{logisticsTime},</if>
+            <if test="payOrderNo != null and payOrderNo != ''">pay_order_no = #{payOrderNo},</if>
+            <if test="needReceipt != null">need_receipt = #{needReceipt},</if>
+            <if test="orderType != null and orderType != ''">order_type = #{orderType},</if>
+            <if test="orderPromotionType != null and orderPromotionType != ''">order_promotion_type = #{orderPromotionType},</if>
+            <if test="priceDetail != null and priceDetail != ''">price_detail = #{priceDetail},</if>
+            <if test="canReturn != null">can_return = #{canReturn},</if>
+            <if test="verificationCode != null and verificationCode != ''">verification_code = #{verificationCode},</if>
+            <if test="qrCode != null and qrCode != ''">qr_code = #{qrCode},</if>
+            <if test="storeAddressPath != null and storeAddressPath != ''">store_address_path = #{storeAddressPath},</if>
+            <if test="storeAddressMobile != null and storeAddressMobile != ''">store_address_mobile = #{storeAddressMobile},</if>
+            <if test="storeAddressCenter != null and storeAddressCenter != ''">store_address_center = #{storeAddressCenter},</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="posterId != null">poster_id = #{posterId},</if>
+            <if test="credits != null">credits = #{credits},</if>
+            <if test="paymentId != null and paymentId != ''">payment_id = #{paymentId},</if>
+            <if test="paymentStatus != null and paymentStatus != ''">payment_status = #{paymentStatus},</if>
+            <if test="actualAmount != null">actual_amount = #{actualAmount},</if>
+            <if test="currency != null and currency != ''">currency = #{currency},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+</mapper>
